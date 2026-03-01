@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vida Rizoma — Design Kit Preview</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #F5F0E6;
+      --foreground: #2D2922;
+      --card: #FAF7F1;
+      --primary: #4E6339;
+      --secondary: #804854;
+      --accent: #C99A3E;
+      --muted: #E0D8CB;
+      --muted-fg: #635B51;
+      --border: #D4CBC0;
+      --destructive: #A0453E;
+      --mauve: #9B7EA5;
+      --sage: #ABB9A0;
+      --rosa: #C4A0AA;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Source Sans 3', system-ui, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ─── Header ─────────────────────────────────────── */
+    .kit-header {
+      padding: 4rem 0 3rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kit-header .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted-fg);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .kit-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.75rem;
+    }
+
+    .kit-header p {
+      font-size: 1.125rem;
+      color: var(--muted-fg);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ─── Section ────────────────────────────────────── */
+    .section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section:last-child {
+      border-bottom: none;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.375rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .section-desc {
+      font-size: 0.875rem;
+      color: var(--muted-fg);
+      margin-bottom: 2rem;
+    }
+
+    /* ─── Color Swatches ─────────────────────────────── */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+
+    .color-swatch {
+      border-radius: 10px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 2px 12px rgba(45,41,34,0.06);
+    }
+
+    .color-swatch .swatch-block {
+      height: 80px;
+      position: relative;
+    }
+
+    .color-swatch .swatch-info {
+      padding: 0.75rem;
+    }
+
+    .color-swatch .swatch-name {
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: capitalize;
+      margin-bottom: 0.15rem;
+    }
+
+    .color-swatch .swatch-hex {
+      font-size: 0.7rem;
+      color: var(--muted-fg);
+      font-family: 'Source Sans 3', monospace;
+    }
+
+    .color-swatch .swatch-token {
+      font-size: 0.65rem;
+      color: var(--muted-fg);
+      opacity: 0.7;
+    }
+
+    /* ─── Extended palette label ──────────────────────── */
+    .palette-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted-fg);
+      margin-bottom: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .palette-label:first-of-type {
+      margin-top: 0;
+    }
+
+    /* ─── Typography Showcase ────────────────────────── */
+    .type-row {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .type-label {
+      flex-shrink: 0;
+      width: 100px;
+      font-size: 0.7rem;
+      color: var(--muted-fg);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .type-sample-serif {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .type-sample-sans {
+      font-family: 'Source Sans 3', sans-serif;
+    }
+
+    .type-meta {
+      font-size: 0.7rem;
+      color: var(--muted-fg);
+      margin-left: auto;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    /* ─── Component Examples ──────────────────────────── */
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.625rem 1.5rem;
+      border-radius: 10px;
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--background);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--card);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--secondary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--foreground);
+    }
+
+    .input-example {
+      padding: 0.625rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 0.9rem;
+      color: var(--foreground);
+      width: 260px;
+      outline: none;
+    }
+
+    .input-example:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(128,72,84,0.15);
+    }
+
+    .input-example::placeholder {
+      color: var(--muted-fg);
+      opacity: 0.6;
+    }
+
+    /* ─── Card Example ────────────────────────────────── */
+    .card-examples {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.75rem;
+      box-shadow: 0 2px 12px rgba(45,41,34,0.06);
+    }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: var(--muted-fg);
+      line-height: 1.5;
+      margin-bottom: 1rem;
+    }
+
+    .card .card-link {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(128,72,84,0.3);
+    }
+
+    /* ─── Quote Card ──────────────────────────────────── */
+    .quote-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      padding: 1.5rem 1.75rem;
+      font-style: italic;
+      color: var(--muted-fg);
+      line-height: 1.6;
+    }
+
+    /* ─── Prose Example ───────────────────────────────── */
+    .prose-example {
+      max-width: 720px;
+      background: var(--card);
+      border-radius: 10px;
+      padding: 2.5rem;
+      box-shadow: 0 2px 12px rgba(45,41,34,0.06);
+    }
+
+    .prose-example h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+
+    .prose-example p {
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+      color: var(--foreground);
+    }
+
+    .prose-example a {
+      color: var(--secondary);
+      text-decoration: underline;
+      text-decoration-color: rgba(201,154,62,0.4);
+      text-underline-offset: 3px;
+    }
+
+    .prose-example blockquote {
+      border-left: 3px solid var(--accent);
+      padding-left: 1.25rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: var(--muted-fg);
+    }
+
+    /* ─── CTA Section Example ─────────────────────────── */
+    .cta-section {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 3rem 2rem;
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.375rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+
+    .cta-section p {
+      font-size: 1rem;
+      color: var(--muted-fg);
+      margin-bottom: 1.5rem;
+    }
+
+    /* ─── Navigation Example ──────────────────────────── */
+    .nav-example {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .nav-logo {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--foreground);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.875rem;
+      color: var(--muted-fg);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--foreground);
+    }
+
+    .nav-cta {
+      font-size: 0.8rem;
+    }
+
+    /* ─── Footer Example ──────────────────────────────── */
+    .footer-example {
+      background: var(--foreground);
+      color: var(--muted);
+      padding: 2.5rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+
+    .footer-example .footer-brand {
+      font-family: 'Source Sans 3', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-example .footer-meta {
+      color: var(--muted-fg);
+      font-size: 0.75rem;
+    }
+
+    /* ─── Responsive ──────────────────────────────────── */
+    @media (max-width: 640px) {
+      .kit-header h1 { font-size: 2rem; }
+      .type-meta { display: none; }
+      .type-label { width: 70px; font-size: 0.6rem; }
+      .nav-links { display: none; }
+      .color-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="kit-header">
+      <div class="badge">Design Kit v1.0</div>
+      <h1>Vida Rizoma</h1>
+      <p>Design tokens extraídos da obra da Flávia. Raízes, aquarela, conexões orgânicas — traduzidos em código.</p>
+    </header>
+
+    <!-- Color Palette -->
+    <section class="section">
+      <h2 class="section-title">Paleta de Cores</h2>
+      <p class="section-desc">Extraída diretamente das aquarelas — tons de terra, musgo, vinho e ouro.</p>
+
+      <div class="palette-label">Core</div>
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #F5F0E6;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Pergaminho</div>
+            <div class="swatch-hex">#F5F0E6</div>
+            <div class="swatch-token">--background</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #FAF7F1;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Creme</div>
+            <div class="swatch-hex">#FAF7F1</div>
+            <div class="swatch-token">--card</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #2D2922;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Carvão</div>
+            <div class="swatch-hex">#2D2922</div>
+            <div class="swatch-token">--foreground</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #E0D8CB;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Areia</div>
+            <div class="swatch-hex">#E0D8CB</div>
+            <div class="swatch-token">--muted</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #D4CBC0;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Borda</div>
+            <div class="swatch-hex">#D4CBC0</div>
+            <div class="swatch-token">--border</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-label">Brand</div>
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #4E6339;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Musgo</div>
+            <div class="swatch-hex">#4E6339</div>
+            <div class="swatch-token">--primary</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #804854;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Vinho</div>
+            <div class="swatch-hex">#804854</div>
+            <div class="swatch-token">--secondary</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #C99A3E;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Ocre</div>
+            <div class="swatch-hex">#C99A3E</div>
+            <div class="swatch-token">--accent</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #A0453E;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Terra Vermelha</div>
+            <div class="swatch-hex">#A0453E</div>
+            <div class="swatch-token">--destructive</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="palette-label">Paleta Estendida</div>
+      <div class="color-grid">
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #9B7EA5;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Malva</div>
+            <div class="swatch-hex">#9B7EA5</div>
+            <div class="swatch-token">--mauve</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #ABB9A0;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Sálvia</div>
+            <div class="swatch-hex">#ABB9A0</div>
+            <div class="swatch-token">--sage</div>
+          </div>
+        </div>
+        <div class="color-swatch">
+          <div class="swatch-block" style="background: #C4A0AA;"></div>
+          <div class="swatch-info">
+            <div class="swatch-name">Rosa Seco</div>
+            <div class="swatch-hex">#C4A0AA</div>
+            <div class="swatch-token">--rosa</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography -->
+    <section class="section">
+      <h2 class="section-title">Tipografia</h2>
+      <p class="section-desc">Playfair Display (serif) para títulos e destaques. Source Sans 3 (sans) para corpo e interface.</p>
+
+      <div class="type-row">
+        <span class="type-label">Display</span>
+        <span class="type-sample-serif" style="font-size:2.5rem; font-weight:700; line-height:1.2;">Inventar mundos possíveis</span>
+        <span class="type-meta">2.5rem / 700</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Display SM</span>
+        <span class="type-sample-serif" style="font-size:2rem; font-weight:700; line-height:1.25;">Esquizoanálise online</span>
+        <span class="type-meta">2rem / 700</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Heading LG</span>
+        <span class="type-sample-serif" style="font-size:1.75rem; font-weight:600; line-height:1.3;">Você se reconhece?</span>
+        <span class="type-meta">1.75rem / 600</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Heading MD</span>
+        <span class="type-sample-serif" style="font-size:1.375rem; font-weight:600; line-height:1.35;">Minha travessia</span>
+        <span class="type-meta">1.375rem / 600</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Heading SM</span>
+        <span class="type-sample-serif" style="font-size:1.125rem; font-weight:600; line-height:1.4;">Como funciona</span>
+        <span class="type-meta">1.125rem / 600</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Body LG</span>
+        <span class="type-sample-sans" style="font-size:1.125rem; font-weight:400; line-height:1.6;">Esquizoanálise online para brasileiros que estão em crise com o mundo.</span>
+        <span class="type-meta">1.125rem / 400</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Body</span>
+        <span class="type-sample-sans" style="font-size:1rem; font-weight:400; line-height:1.6;">Um espaço para inventar outros modos de existir — com alguém que fala a sua língua.</span>
+        <span class="type-meta">1rem / 400</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Body SM</span>
+        <span class="type-sample-sans" style="font-size:0.875rem; font-weight:400; line-height:1.5;">Sem spam. Apenas conteúdo que importa. Cancele quando quiser.</span>
+        <span class="type-meta">0.875rem / 400</span>
+      </div>
+      <div class="type-row">
+        <span class="type-label">Caption</span>
+        <span class="type-sample-sans" style="font-size:0.75rem; font-weight:400; line-height:1.4; color: var(--muted-fg);">BLOG / 28 DE FEVEREIRO, 2026 · 5 MINUTOS DE LEITURA</span>
+        <span class="type-meta">0.75rem / 400</span>
+      </div>
+    </section>
+
+    <!-- Buttons & Inputs -->
+    <section class="section">
+      <h2 class="section-title">Botões & Inputs</h2>
+      <p class="section-desc">Componentes de interface — sempre orgânicos, nunca corporativos.</p>
+
+      <div class="component-row">
+        <button class="btn btn-primary">Agendar uma sessão</button>
+        <button class="btn btn-secondary">Baixar guia gratuito</button>
+        <button class="btn btn-ghost">Saiba mais</button>
+        <button class="btn btn-accent">50 EUR / sessão</button>
+      </div>
+
+      <div class="component-row">
+        <input class="input-example" type="email" placeholder="Seu melhor e-mail">
+        <button class="btn btn-primary" style="font-size:0.85rem;">Quero receber o guia</button>
+      </div>
+    </section>
+
+    <!-- Cards -->
+    <section class="section">
+      <h2 class="section-title">Cards</h2>
+      <p class="section-desc">Cartões para blog, citações e conteúdo destacado.</p>
+
+      <div class="card-examples">
+        <div class="card">
+          <div style="font-size:0.75rem; color: var(--muted-fg); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">28 de Fevereiro, 2026</div>
+          <h3>O que é esquizoanálise — e por que ela pode mudar sua relação com a crise</h3>
+          <p>Quando falamos em crise, geralmente pensamos em algo que precisa ser consertado. Mas e se a crise fosse uma travessia?</p>
+          <a href="#" class="card-link">Ler →</a>
+        </div>
+        <div class="card">
+          <div style="font-size:0.75rem; color: var(--muted-fg); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">20 de Fevereiro, 2026</div>
+          <h3>Não pertencer: entre o Brasil e o mundo</h3>
+          <p>Me sinto estranha em todos os lugares. Não me reconheço mais no Brasil, mas também não sou daqui.</p>
+          <a href="#" class="card-link">Ler →</a>
+        </div>
+        <div class="card">
+          <div style="font-size:0.75rem; color: var(--muted-fg); margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.05em;">12 de Fevereiro, 2026</div>
+          <h3>Cartografias do desejo: mapear em vez de diagnosticar</h3>
+          <p>A esquizoanálise não pergunta "o que há de errado com você?" — ela pergunta "que outros mundos você pode inventar?"</p>
+          <a href="#" class="card-link">Ler →</a>
+        </div>
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <div class="quote-card">
+          "Me sinto estranha em todos os lugares — não me reconheço mais no Brasil, mas também não sou daqui."
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation -->
+    <section class="section">
+      <h2 class="section-title">Navegação</h2>
+      <p class="section-desc">Header desktop com navegação minimalista e CTA persistente.</p>
+
+      <nav class="nav-example">
+        <div class="nav-logo">Rizoma Travessia</div>
+        <ul class="nav-links">
+          <li><a href="#" class="active">Início</a></li>
+          <li><a href="#">Sobre</a></li>
+          <li><a href="#">Serviços</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+        <button class="btn btn-primary nav-cta" style="padding: 0.5rem 1rem;">Agendar Sessão</button>
+      </nav>
+    </section>
+
+    <!-- Prose Example -->
+    <section class="section">
+      <h2 class="section-title">Estilo de Texto (Prose)</h2>
+      <p class="section-desc">Como o conteúdo do blog será renderizado — tipografia expressiva, links em vinho, citações em ocre.</p>
+
+      <div class="prose-example">
+        <h2>O que é esquizoanálise — e por que ela pode mudar sua relação com a crise</h2>
+        <p>Quando falamos em crise, geralmente pensamos em algo que precisa ser consertado. Um problema com solução. Um desvio do caminho certo. Mas e se a crise fosse, na verdade, uma <a href="#">travessia</a>?</p>
+        <p>A esquizoanálise, criada por Gilles Deleuze e Félix Guattari, propõe exatamente isso: em vez de perguntar "o que há de errado com você?", ela pergunta "que outros mundos você pode inventar?"</p>
+        <blockquote>
+          "Não se trata de interpretar, mas de cartografar. Não de curar, mas de compor novos territórios existenciais."
+        </blockquote>
+        <p>Para quem vive fora do Brasil, essa perspectiva é especialmente potente. A experiência de migração é, por natureza, uma desterritorialização — você deixa suas referências, seus afetos, suas certezas.</p>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+      <h2 class="section-title">Seção CTA</h2>
+      <p class="section-desc">Chamada para ação com fundo creme — usada ao final de páginas e seções.</p>
+
+      <div class="cta-section">
+        <h2>Se algo aqui ressoou, vamos conversar.</h2>
+        <p>Uma sessão não é compromisso — é um encontro.</p>
+        <button class="btn btn-primary">Agendar uma sessão</button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <section class="section">
+      <h2 class="section-title">Footer</h2>
+      <p class="section-desc">Rodapé escuro e acolhedor, com tom de terra.</p>
+
+      <div class="footer-example">
+        <div class="footer-brand">Rizoma Travessia</div>
+        <div>Flávia — Esquizoanalista · Barcelona</div>
+        <div>Instagram: @rizomatravessia</div>
+        <div>contato@rizomatravessia.com</div>
+        <div class="footer-meta" style="margin-top: 1rem;">© 2026 Rizoma Travessia</div>
+      </div>
+    </section>
+
+  </div>
+
+  <div style="text-align: center; padding: 2rem; font-size: 0.7rem; color: var(--muted-fg);">
+    Vida Rizoma Design Kit · Tokens extraídos da obra de Flávia · Fevereiro 2026
+  </div>
+
+</body>
+</html>

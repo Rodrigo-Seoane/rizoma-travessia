@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ─── Vida Rizoma — Design Kit ──────────────────────────
+     *  Extracted from Flávia's watercolor artwork series.
+     *  Palette: warm parchment, botanical greens, wine/berry,
+     *  golden ochre, and dusty mauve — all grounded in an
+     *  earthy, organic, poetic visual language.
+     * ──────────────────────────────────────────────────────── */
+
+    /* ─── Core backgrounds & text ─────────────────────────── */
+    --background: 38 33% 93%;              /* #F5F0E6 — warm parchment, like aged watercolor paper */
+    --foreground: 30 12% 15%;              /* #2D2922 — deep warm charcoal, not pure black */
+
+    /* ─── Card & Popover surfaces ─────────────────────────── */
+    --card: 38 40% 96%;                    /* #FAF7F1 — lightest cream, highlighted sections */
+    --card-foreground: 30 12% 15%;         /* #2D2922 — matches foreground */
+    --popover: 38 40% 96%;
+    --popover-foreground: 30 12% 15%;
+
+    /* ─── Brand colors ────────────────────────────────────── */
+
+    /* Primary: Musgo — the deep botanical green from the
+       artwork's vine-like linework and leaf veins.
+       Dominant in images 3, 4 and 6 (the organic networks) */
+    --primary: 100 22% 33%;               /* #4E6339 — mossy forest green */
+    --primary-foreground: 38 33% 93%;     /* cream text on green */
+
+    /* Secondary: Terra/Vinho — the warm wine-berry tone that
+       bleeds through all the watercolor washes. Strongest in
+       images 1, 4, 5 (the burgundy/magenta splashes) */
+    --secondary: 348 32% 38%;             /* #804854 — wine berry, dusky rose */
+    --secondary-foreground: 38 40% 96%;   /* cream text on wine */
+
+    /* Accent: Ocre — the golden honey tones from the
+       watercolor bleeds. Visible in images 1, 3, 6
+       (warm golden washes and highlight orbs) */
+    --accent: 38 58% 52%;                 /* #C99A3E — warm ochre gold */
+    --accent-foreground: 30 12% 15%;      /* dark text on ochre */
+
+    /* ─── Extended palette (brand-specific) ───────────────── */
+
+    /* Mauve — the dusty purple/lavender present in images
+       1, 2, 4, 5. Provides softness and depth. */
+    --mauve: 280 18% 58%;                 /* #9B7EA5 — dusty lavender */
+    --mauve-foreground: 38 40% 96%;
+
+    /* Sage — lighter, muted green for subtle backgrounds.
+       The diluted green washes in images 3 and 6 */
+    --sage: 110 14% 72%;                  /* #ABB9A0 — soft sage */
+    --sage-foreground: 30 12% 15%;
+
+    /* Rosa — the delicate pink from watercolor bleeds
+       in images 2 and 4, the organic bubble forms */
+    --rosa: 345 30% 72%;                  /* #C4A0AA — dusty rose */
+    --rosa-foreground: 30 12% 15%;
+
+    /* ─── Semantic / state colors ─────────────────────────── */
+    --destructive: 5 44% 44%;             /* #A0453E — muted terra-cotta red */
+    --destructive-foreground: 38 40% 96%;
+
+    /* ─── UI chrome ───────────────────────────────────────── */
+    --muted: 33 22% 86%;                  /* #E0D8CB — warm sand/areia */
+    --muted-foreground: 30 10% 38%;       /* #635B51 — warm medium gray */
+
+    --border: 33 18% 80%;                 /* #D4CBC0 — subtle warm border */
+    --input: 33 18% 80%;                  /* same as border for inputs */
+    --ring: 348 32% 38%;                  /* wine — focus rings match secondary */
+
+    /* ─── Border radius ───────────────────────────────────── */
+    --radius: 0.625rem;                   /* 10px — soft but not pill, organic feel */
+
+    /* ─── Sidebar (if needed for future dashboard/admin) ──── */
+    --sidebar-background: 38 33% 93%;
+    --sidebar-foreground: 30 12% 15%;
+    --sidebar-primary: 100 22% 33%;
+    --sidebar-primary-foreground: 38 33% 93%;
+    --sidebar-accent: 33 22% 86%;
+    --sidebar-accent-foreground: 30 12% 15%;
+    --sidebar-border: 33 18% 80%;
+    --sidebar-ring: 348 32% 38%;
+  }
+
+  .dark {
+    /* ─── Dark mode: deep earth tones ─────────────────────── */
+    --background: 30 14% 10%;             /* #1D1A16 — deep warm black */
+    --foreground: 38 25% 88%;             /* #E8E0D4 — warm off-white */
+
+    --card: 30 12% 13%;                   /* #242019 — slightly lighter */
+    --card-foreground: 38 25% 88%;
+    --popover: 30 12% 13%;
+    --popover-foreground: 38 25% 88%;
+
+    --primary: 100 28% 42%;              /* #5A7A42 — brighter moss */
+    --primary-foreground: 38 25% 88%;
+
+    --secondary: 348 28% 32%;            /* #6A3C47 — deeper wine */
+    --secondary-foreground: 38 25% 88%;
+
+    --accent: 38 50% 45%;                /* #AD8433 — deeper ochre */
+    --accent-foreground: 38 25% 88%;
+
+    --mauve: 280 15% 42%;
+    --mauve-foreground: 38 25% 88%;
+
+    --sage: 110 10% 35%;
+    --sage-foreground: 38 25% 88%;
+
+    --rosa: 345 22% 45%;
+    --rosa-foreground: 38 25% 88%;
+
+    --destructive: 5 40% 35%;
+    --destructive-foreground: 38 25% 88%;
+
+    --muted: 30 10% 18%;
+    --muted-foreground: 30 12% 60%;
+
+    --border: 30 10% 20%;
+    --input: 30 10% 20%;
+    --ring: 348 28% 42%;
+
+    --sidebar-background: 30 14% 10%;
+    --sidebar-foreground: 38 25% 88%;
+    --sidebar-primary: 100 28% 42%;
+    --sidebar-primary-foreground: 38 25% 88%;
+    --sidebar-accent: 30 10% 18%;
+    --sidebar-accent-foreground: 38 25% 88%;
+    --sidebar-border: 30 10% 20%;
+    --sidebar-ring: 348 28% 42%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ─── Tailwind Typography (prose) overrides ─────────────────
+ *  Custom styles for blog content rendered from Substack.
+ *  Matches the organic, warm feel of Flávia's artwork.
+ * ──────────────────────────────────────────────────────────── */
+@layer components {
+  .prose {
+    --tw-prose-body: hsl(var(--foreground));
+    --tw-prose-headings: hsl(30 12% 10%);
+    --tw-prose-lead: hsl(var(--muted-foreground));
+    --tw-prose-links: hsl(var(--secondary));
+    --tw-prose-bold: hsl(30 12% 10%);
+    --tw-prose-counters: hsl(var(--muted-foreground));
+    --tw-prose-bullets: hsl(var(--accent));
+    --tw-prose-hr: hsl(var(--border));
+    --tw-prose-quotes: hsl(var(--foreground));
+    --tw-prose-quote-borders: hsl(var(--accent));
+    --tw-prose-captions: hsl(var(--muted-foreground));
+    --tw-prose-code: hsl(var(--foreground));
+    --tw-prose-th-borders: hsl(var(--border));
+    --tw-prose-td-borders: hsl(var(--border));
+  }
+
+  .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    text-decoration: underline;
+    text-decoration-color: hsl(var(--accent) / 0.4);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+    text-decoration-color: hsl(var(--primary));
+    color: hsl(var(--primary));
+  }
+
+  .prose :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    border-left-color: hsl(var(--accent));
+    border-left-width: 3px;
+    font-style: italic;
+    color: hsl(var(--muted-foreground));
+  }
+
+  .prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+    font-family: var(--font-serif);
+  }
+}
