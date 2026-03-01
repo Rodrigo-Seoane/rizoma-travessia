@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import { Playfair_Display, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import Header from "@/components/layout/header";
+import Footer from "@/components/layout/footer";
+import MobileStickyCtaBar from "@/components/layout/mobile-sticky-cta";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -21,11 +24,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://rizomatravessia.com"
   ),
   title: {
-    default: "Rizoma Travessia — Esquizoan\u00e1lise Online",
+    default: "Rizoma Travessia — Esquizoanálise Online",
     template: "%s | Rizoma Travessia",
   },
   description:
-    "Esquizoan\u00e1lise online para brasileiros que est\u00e3o em crise com o mundo \u2014 e consigo mesmos. Com Fl\u00e1via, fil\u00f3sofa e esquizoanalista em Barcelona.",
+    "Esquizoanálise online para brasileiros que estão em crise com o mundo — e consigo mesmos. Com Flávia, filósofa e esquizoanalista em Barcelona.",
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -47,9 +50,12 @@ export default function RootLayout({
           href="#main-content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
         >
-          Ir para o conte\u00fado
+          Ir para o conteúdo
         </a>
-        {children}
+        <Header />
+        <main id="main-content">{children}</main>
+        <Footer />
+        <MobileStickyCtaBar />
         <Analytics />
         <SpeedInsights />
       </body>
